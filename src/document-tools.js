@@ -4,7 +4,7 @@ const MIME_DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingm
 const W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
 function safeBaseName(name) {
-  return name.replace(/\\.[^.]+$/, "").replace(/[\\/:*?"<>|]/g, "_").slice(0, 100) || "harfnoma";
+  return name.replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]/g, "_").slice(0, 100) || "harfnoma";
 }
 
 function downloadBlob(blob, filename) {
