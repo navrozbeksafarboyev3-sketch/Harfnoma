@@ -193,6 +193,18 @@ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <dialog id="docConsent">
+    <h2>Tashqi xizmatga yuborish</h2>
+    <p>Bu konvertatsiya uchun hujjat internet orqali uchinchi tomon xizmatiga yuborilishi kerak. Hujjatda shaxsiy yoki maxfiy ma’lumotlar bo‘lishi mumkin.</p>
+    <p>Hozircha tashqi xizmat ulanmagan. Rozilik bersangiz ham, xizmat sozlanmaguncha fayl yuborilmaydi.</p>
+    <label class="doc-consent-check"><input id="docConsentCheck" type="checkbox"> <span>Hujjatni tashqi konvertatsiya xizmatiga yuborishga roziman.</span></label>
+    <div class="row">
+      <button id="docConsentCancel" class="ghost" type="button">Bekor qilish</button>
+      <span class="grow"></span>
+      <button id="docConsentContinue" class="primary" type="button">Roziman, davom etish</button>
+    </div>
+  </dialog>
+
   <dialog id="dlg">
     <form method="dialog" id="dlgForm">
       <h2>Yangi alifbo qoidalari</h2>
