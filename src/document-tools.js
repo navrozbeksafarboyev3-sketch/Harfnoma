@@ -29,7 +29,7 @@ async function convertDocx(file, from, to) {
   }
 
   const xmlParts = Object.keys(zip.files).filter(path =>
-    /^word\\/(document|header\\d*|footer\\d*|footnotes|endnotes|comments)\\.xml$/i.test(path)
+    /^word\/(document|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/i.test(path)
   );
   let changedNodes = 0;
   let warnings = [];
