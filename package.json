@@ -4,15 +4,18 @@
   "private": true,
   "description": "Harfnoma — Uzbek alphabet converter Android app",
   "scripts": {
+    "build:web": "esbuild src/document-tools.js --bundle --format=iife --outfile=www/document-tools.bundle.js",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
     "android:open": "cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",
-    "@capacitor/core": "^6.2.1"
+    "@capacitor/core": "^6.2.1",
+    "jszip": "^3.10.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.2.1"
+    "@capacitor/cli": "^6.2.1",
+    "esbuild": "^0.25.5"
   }
 }

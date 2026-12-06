@@ -97,7 +97,24 @@ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     padding-bottom:calc(20px + env(safe-area-inset-bottom))}
   .row button{min-height:48px}
 }
-</style>
+
+/* Hujjat konvertatsiyasi */
+.document-panel{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.document-panel h2{margin:0 0 6px;font:700 1.2rem var(--serif)}
+.document-panel p{margin:6px 0 12px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.document-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(150px,.8fr) auto;gap:10px;align-items:end}
+.document-controls label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600}
+.document-controls input,.document-controls select{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--bg);color:var(--text)}
+#docStatus{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--bg);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+#docStatus:empty{display:none}
+#docStatus[data-kind="error"]{color:#a52828;background:#fff0f0}
+#docStatus[data-kind="success"]{color:#17643b;background:#eaf7ef}
+#docStatus[data-kind="warning"]{color:#81520b;background:#fff6df}
+.doc-consent-check{display:flex;gap:10px;align-items:flex-start;margin:14px 0}
+.doc-consent-check input{margin-top:4px;min-width:18px;min-height:18px}
+@media(max-width:720px){.document-panel{margin-top:14px;padding:13px}.document-controls{grid-template-columns:1fr}.document-controls button{width:100%;min-height:46px}}
+
+  </style>
 </head>
 <body>
   <header class="top">
@@ -146,6 +163,26 @@ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <div class="pane-foot" id="outCount"></div>
       </div>
     </section>
+
+    <section class="document-panel" aria-labelledby="docHeading">
+      <h2 id="docHeading">Word va PDF hujjatlari</h2>
+      <p>DOCX hujjatlari qurilmaning o‘zida, internetsiz konvertatsiya qilinadi. Asl fayl saqlanadi va natija alohida nusxa sifatida yaratiladi.</p>
+      <div class="document-controls">
+        <label>Hujjatni tanlang
+          <input id="docFile" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </label>
+        <label>Natija formati
+          <select id="docFormat">
+            <option value="original">Asl formatda</option>
+            <option value="docx">Word (.docx)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+        </label>
+        <button id="docConvert" class="primary" type="button">Hujjatni tayyorlash</button>
+      </div>
+      <div id="docStatus" role="status" aria-live="polite"></div>
+      <p>Diqqat: Word matni alohida formatlangan bo‘laklarga ajratilgan bo‘lsa, ayrim harf birikmalarini natijada tekshiring. PDF va Word o‘rtasida o‘tkazish uchun tashqi xizmat talab qilinadi; roziligingizsiz fayl yuborilmaydi.</p>
+    </section>
   </main>
 
   <nav class="dock" aria-label="Tezkor amallar">
@@ -155,6 +192,18 @@ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="docConsent">
+    <h2>Tashqi xizmatga yuborish</h2>
+    <p>Bu konvertatsiya uchun hujjat internet orqali uchinchi tomon xizmatiga yuborilishi kerak. Hujjatda shaxsiy yoki maxfiy ma’lumotlar bo‘lishi mumkin.</p>
+    <p>Hozircha tashqi xizmat ulanmagan. Rozilik bersangiz ham, xizmat sozlanmaguncha fayl yuborilmaydi.</p>
+    <label class="doc-consent-check"><input id="docConsentCheck" type="checkbox"> <span>Hujjatni tashqi konvertatsiya xizmatiga yuborishga roziman.</span></label>
+    <div class="row">
+      <button id="docConsentCancel" class="ghost" type="button">Bekor qilish</button>
+      <span class="grow"></span>
+      <button id="docConsentContinue" class="primary" type="button">Roziman, davom etish</button>
+    </div>
+  </dialog>
 
   <dialog id="dlg">
     <form method="dialog" id="dlgForm">
@@ -428,8 +477,13 @@ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     navigator.share({ text: el.out.value }).catch(() => {});
   });
 
+  window.HarfnomaDocumentConverter = {
+    convert(text, from, to) { return Converter.convert(text, from, to, custom); }
+  };
+
   render();
 })();
 </script>
+<script src="document-tools.bundle.js"></script>
 </body>
 </html>

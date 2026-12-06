@@ -3,9 +3,10 @@ name: Build Harfnoma APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, feature/document-conversion ]
     paths:
       - 'www/**'
+      - 'src/**'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/build-apk.yml'
@@ -27,6 +28,8 @@ jobs:
           java-version: '17'
       - name: Install dependencies
         run: npm install
+      - name: Bundle offline document tools
+        run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app into Android
